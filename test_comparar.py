@@ -42,6 +42,13 @@ class Comparacion(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.leer([{**self.clip, **campo}])
 
+    def test_hueco_interpolado_no_exige_una_tercera_homografia(self):
+        clip = dict(self.clip, pista_medida=2, pista_interpolada_sin_homografia=1)
+        self.assertEqual(self.leer([clip])[self.video]["con_homografia"], 2)
+        for n in (0, 2, -1, True):
+            with self.assertRaises(ValueError):
+                self.leer([dict(clip, pista_interpolada_sin_homografia=n)])
+
     def test_omite_baja_confianza_singularidades_y_horizonte_pero_conserva_el_centro(self):
         import numpy as np
 

@@ -27,13 +27,16 @@ def leer(ruta):
         n = clip["utiles"]
         medidos = clip["pista_medida"]
         pares = medidos + clip["pista_interpolada"]
+        sin_h = clip.get("pista_interpolada_sin_homografia", 0)
         campos = ("cuadros", "utiles", "poses_observadas", "con_homografia",
                   "pista_medida", "pista_interpolada")
         if (any(type(clip[k]) is not int or clip[k] < 0 for k in campos)
                 or not clip["cuadros"] or type(clip["fps"]) not in (int, float)
                 or not math.isfinite(clip["fps"]) or clip["fps"] <= 0
                 or not medidos <= clip["poses_observadas"] <= n <= clip["cuadros"]
-                or not pares <= clip["con_homografia"] <= n):
+                or type(sin_h) is not int or not 0 <= sin_h <= clip["pista_interpolada"]
+                or (sin_h and clip["con_homografia"] < 2)
+                or not pares - sin_h <= clip["con_homografia"] <= n - sin_h):
             raise ValueError("Conteos de cobertura incompatibles")
         clips[huella] = clip
     return clips

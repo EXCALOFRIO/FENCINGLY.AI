@@ -28,6 +28,8 @@ python -B comparar.py /ruta/campana_base /ruta/campana_variante
 El comparador vincula los vídeos por SHA-256. Exige la misma selección, cadencia y duración en cuadros.
 Cuenta las observaciones de ambas personas, las parejas de posiciones medidas, las que usan interpolación,
 las incompletas y los eventos aptos para los perfiles. Comprueba si cambiaron las luces o su instante.
+Una posición interpolada puede cubrir un hueco de calibración entre mediciones del mismo plano.
+Ese cuadro cuenta como interpolado y queda fuera del total de homografías válidas.
 Un único informe también sirve para revisar la cobertura.
 
 ### Comprobar una marca de la pista
@@ -57,7 +59,7 @@ usa la intersección de las referencias válidas, para comparar exactamente los 
 
 Ensayo con tres fragmentos de demostración, 873 fotogramas en total y 615 útiles. Se recalibró en CPU
 con las poses de dos extracciones, una de CPU y otra de NVIDIA T4. Las versiones de las bibliotecas
-de detección también variaron. Las dos ejecuciones usaron la revisión 8 de pista y la 4 de eventos.
+de detección también variaron. Las dos ejecuciones usaron la revisión 8 de pista y la 5 de eventos.
 
 | Medida | Poses de CPU | Poses de T4 |
 | --- | ---: | ---: |
